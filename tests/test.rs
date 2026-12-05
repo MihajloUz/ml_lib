@@ -1,10 +1,8 @@
-#[cfg(test)]
-mod tests {
-    use super::*;
+use test_case::test_case;
 
-    #[test]
-    fn it_works() {
-        let result = ml_lib::add(2, 2);
-        assert_eq!(result, 4);
-    }
+use ml_lib::matrix::Matrix;
+
+#[test_case(2, 3, vec![1, 1, 1, 1, 1, 1] => true)]
+fn matrix_constructor(rows: usize, cols: usize, data: Vec<i32>) -> bool {
+    Matrix::new(rows, cols, data).is_ok()
 }
